@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Boceto - Catálogo de Recetas</title>
+
+<style>
+/* =========================================
+   ESTILOS DE BOCETO / WIREFRAME
+   ========================================= */
+body {
+    margin: 0;
+    font-family: 'Courier New', Courier, monospace; 
+    background: #ffffff; 
+    color: #333333;
+}
+
+header {
+    background: #e0e0e0;
+    padding: 15px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+    border-bottom: 2px solid #333;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+}
+
+.main {
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.controles {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    align-items: center;
+}
+
+.btn-regresar, .btn-menu {
+    background: #f5f5f5;
+    color: #333;
+    border: 2px solid #333;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    display: none; 
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-regresar:hover, .btn-menu:hover {
+    background: #ddd;
+}
+
+input {
+    flex: 1; 
+    padding: 12px;
+    border: 2px solid #333;
+    box-sizing: border-box;
+    font-size: 16px;
+    background: #fff; 
+    color: #333;
+    font-family: inherit;
+}
+
+input::placeholder {
+    color: #999; 
+}
+
+/* MENÚ LATERAL - BOCETO */
+.sidebar {
+    width: 260px; 
+    background: #f9f9f9;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: -280px; 
+    overflow-y: auto;
+    transition: left 0.4s ease; 
+    border-right: 2px solid #333;
+    padding-top: 60px;
+    z-index: 999;
+}
+
+.sidebar.open {
+    left: 0; 
+}
+
+.sidebar h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 22px;
+    text-decoration: underline;
+}
+
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.8);
+    z-index: 998;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.menu-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+.cerrar-menu {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 30px;
+    color: #333;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.categoria {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 20px;
+    margin: 8px 15px;
+    border: 1px dashed #333;
+    cursor: pointer;
+    color: #333; 
+    background: #fff;
+}
+
+.categoria::before {
+    content: "[-]";
+    font-weight: bold;
+}
+
+/* GRID - BOCETO */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px,1fr));
+    gap: 15px;
+}
+
+.grid-categorias {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #fff;
+    border: 2px solid #333;
+    cursor: pointer;
+}
+
+.card:hover {
+    background: #f0f0f0;
+}
+
+/* TRAMPA DE CSS PARA OCULTAR IMÁGENES REALES Y MOSTRAR UNA CAJA GRIS */
+.card-img-container, .img-modal-container {
+    position: relative;
+    background: #e0e0e0;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 2px solid #333;
+}
+
+.img-modal-container {
+    height: 250px;
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto 15px auto;
+    border: 2px solid #333;
+}
+
+.card-img-container::before, .img-modal-container::before {
+    content: "🖼️ Imagen Placeholder";
+    color: #666;
+    font-weight: bold;
+    position: absolute;
+}
+
+.card img, .modal img {
+    display: none; 
+}
+
+.card h4 {
+    text-align: center;
+    padding: 15px;
+    margin: 0;
+    color: #333; 
+}
+
+/* MODAL - BOCETO */
+.modal {
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0, 0, 0, 0.5); 
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #fff;
+    border: 4px solid #333;
+    width:80%;
+    max-width:800px; 
+    padding:30px;
+    text-align:center;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    color: #333;
+    border-bottom: 2px dashed #333;
+    padding-bottom: 10px;
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    cursor:pointer;
+    font-size:28px;
+    color: #333;
+    font-weight: bold;
+}
+
+/* TABS - BOCETO */
+.tabs {
+    display:flex;
+    justify-content:center;
+    gap: 10px;
+    margin: 20px auto;
+    width: fit-content;
+}
+
+.tab {
+    padding:10px 25px;
+    background:#fff;
+    border: 2px solid #333;
+    cursor:pointer;
+    font-weight: bold;
+    color: #333;
+}
+
+.tab.active {
+    background: #333;
+    color: #fff;
+}
+
+.page {
+    display:none;
+    margin-top:15px;
+    text-align:left;
+    border: 2px solid #333;
+    padding: 20px;
+}
+
+.page.active {
+    display:block;
+}
+
+.lista-ingredientes {
+    list-style: square;
+    padding-left: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.lista-instrucciones {
+    padding-left: 20px;
+}
+
+.lista-instrucciones li {
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #ccc;
+    line-height: 1.6;
+}
+</style>
+</head>
+
+<body>
+
+<header id="tituloHeader" style="cursor: pointer;" onclick="volverAlInicio()">[ BOCETO ] Catálogo de Recetas</header>
+
+<div class="container">
+
+<div class="menu-overlay" id="menuOverlay" onclick="cerrarMenuLateral()"></div>
+
+<div class="sidebar" id="sidebar">
+    <span class="cerrar-menu" onclick="cerrarMenuLateral()">&times;</span>
+    <h3>Categorías</h3>
+    <div id="categorias"></div>
+</div>
+
+<div class="main" id="main">
+    <div class="controles">
+        <button id="btnMenu" class="btn-menu" onclick="abrirMenuLateral()">[ Menú ]</button>
+        <button id="btnRegresar" class="btn-regresar" onclick="volverAlInicio()">&larr; Atrás</button>
+        <input type="text" id="buscador" placeholder="Escribe para buscar...">
+    </div>
+    
+    <div class="grid" id="recetas">
+        <h3 style='grid-column: 1 / -1; text-align:center;'>Cargando estructura...</h3>
+    </div>
+</div>
+
+</div>
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <span class="close" onclick="cerrarModal()">[ X ]</span>
+        <div id="detalle"></div>
+    </div>
+</div>
+
+<script>
+const API = "https://www.themealdb.com/api/json/v1/1/";
+
+const sidebarEl = document.getElementById("sidebar");
+const menuOverlay = document.getElementById("menuOverlay");
+const recetasGrid = document.getElementById("recetas");
+const btnRegresar = document.getElementById("btnRegresar");
+const btnMenu = document.getElementById("btnMenu");
+let categoriasGlobales = []; 
+
+function traducir(t){
+    if(!t) return "";
+    const d = {
+        "Beef":"Res", "Breakfast":"Desayuno", "Chicken":"Pollo",
+        "Dessert":"Postre", "Goat":"Cabra", "Lamb":"Cordero",
+        "Miscellaneous":"Misceláneo", "Pasta":"Pasta", "Pork":"Cerdo",
+        "Seafood":"Mariscos", "Side":"Guarnición", "Starter":"Entrada",
+        "Vegan":"Vegano", "Vegetarian":"Vegetariano", "Cake":"Pastel",
+        "Soup":"Sopa", "Salad":"Ensalada", "Fish":"Pescado", "Rice":"Arroz"
+    };
+    let traducido = t;
+    for(let k in d){ 
+        let regex = new RegExp("\\b" + k + "\\b", "g");
+        traducido = traducido.replace(regex, d[k]); 
+    }
+    return traducido;
+}
+
+function abrirMenuLateral() {
+    sidebarEl.classList.add("open");
+    menuOverlay.classList.add("active");
+}
+
+function cerrarMenuLateral() {
+    sidebarEl.classList.remove("open");
+    menuOverlay.classList.remove("active");
+}
+
+fetch(API+"categories.php")
+.then(r=>r.json())
+.then(d=>{
+    categoriasGlobales = d.categories;
+    categorias.innerHTML = categoriasGlobales.map(c=>
+        `<div class="categoria" onclick="cargarCategoria('${c.strCategory}')">
+            <span>${traducir(c.strCategory)}</span>
+        </div>`
+    ).join("");
+    mostrarCategoriasEnGrid();
+});
+
+function mostrarCategoriasEnGrid() {
+    btnRegresar.style.display = "none"; 
+    btnMenu.style.display = "none"; 
+    
+    recetasGrid.className = "grid grid-categorias";
+    document.getElementById("buscador").placeholder = "Escribe para buscar...";
+
+    recetasGrid.innerHTML = categoriasGlobales.map(c=>`
+        <div class="card" onclick="cargarCategoria('${c.strCategory}')">
+            <div class="card-img-container">
+                <img src="${c.strCategoryThumb}" alt="${traducir(c.strCategory)}">
+            </div>
+            <h4>${traducir(c.strCategory)}</h4>
+        </div>
+    `).join("");
+}
+
+function cargarCategoria(cat){
+    btnRegresar.style.display = "flex"; 
+    btnMenu.style.display = "flex"; 
+    cerrarMenuLateral(); 
+    
+    recetasGrid.className = "grid";
+    recetasGrid.innerHTML = "<h3 style='grid-column: 1 / -1; text-align:center;'>Cargando lista...</h3>";
+
+    fetch(API+"filter.php?c="+cat)
+    .then(r=>r.json())
+    .then(d=>mostrarRecetas(d.meals));
+}
+
+function mostrarRecetas(lista){
+    recetasGrid.className = "grid";
+    recetasGrid.innerHTML = ""; 
+
+    lista.forEach(r => {
+        let card = document.createElement('div');
+        card.className = "card";
+        card.onclick = () => verReceta(r.idMeal);
+        
+        card.innerHTML = `
+            <div class="card-img-container">
+                <img src="${r.strMealThumb}" alt="${traducir(r.strMeal)}">
+            </div>
+            <h4>${traducir(r.strMeal)}</h4>
+        `;
+        recetasGrid.appendChild(card);
+    });
+}
+
+function volverAlInicio() {
+    mostrarCategoriasEnGrid();
+    document.getElementById("buscador").value = "";
+    cerrarMenuLateral();
+}
+
+buscador.addEventListener("input", ()=>{
+    let termino = buscador.value.trim();
+    if(termino === "") {
+        mostrarCategoriasEnGrid();
+        return;
+    }
+    
+    btnRegresar.style.display = "flex"; 
+    btnMenu.style.display = "flex"; 
+
+    fetch(API+"search.php?s="+termino)
+    .then(r=>r.json())
+    .then(d=>{
+        if(d.meals) {
+            mostrarRecetas(d.meals);
+        } else {
+            recetasGrid.className = "grid";
+            recetasGrid.innerHTML = "<h3 style='grid-column: 1 / -1; text-align:center;'>No hay resultados</h3>";
+        }
+    });
+});
+
+function verReceta(id){
+    fetch(API+"lookup.php?i="+id)
+    .then(r=>r.json())
+    .then(d=>{
+        let r = d.meals[0];
+
+        let ing="";
+        for(let i=1;i<=20;i++){
+            if(r["strIngredient"+i] && r["strIngredient"+i].trim() !== ""){
+                ing+=`<li><strong>${r["strMeasure"+i]}</strong> - ${traducir(r["strIngredient"+i])}</li>`;
+            }
+        }
+
+        let textoInstrucciones = traducir(r.strInstructions);
+        textoInstrucciones = textoInstrucciones.replace(/step\s*\d+[:.]?\s*/gi, '');
+        textoInstrucciones = textoInstrucciones.replace(/^\d+[\.\)]\s*/gm, '');
+
+        let pasos = textoInstrucciones.split(/\r?\n/).map(p => p.trim()).filter(paso => paso.length > 2);
+        let pasosHTML = pasos.map(p => `<li>${p}</li>`).join("");
+
+        detalle.innerHTML = `
+        <h2>${traducir(r.strMeal)}</h2>
+        
+        <div class="img-modal-container">
+            <img src="${r.strMealThumb}" alt="${traducir(r.strMeal)}">
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" onclick="cambiarTab(0)">Ingredientes</div>
+            <div class="tab" onclick="cambiarTab(1)">Instrucciones</div>
+        </div>
+
+        <div class="page active"><ul class="lista-ingredientes">${ing}</ul></div>
+        <div class="page"><ol class="lista-instrucciones">${pasosHTML}</ol></div>
+        `;
+
+        modal.style.display="flex";
+    });
+}
+
+function cambiarTab(i){
+    document.querySelectorAll(".tab").forEach((t,index)=>{
+        t.classList.toggle("active", index===i);
+    });
+    document.querySelectorAll(".page").forEach((p,index)=>{
+        p.classList.toggle("active", index===i);
+    });
+}
+
+function cerrarModal(){
+    modal.style.display="none";
+}
+
+window.onclick = function(event) {
+    if (event.target == document.getElementById("modal")) {
+        cerrarModal();
+    }
+}
+</script>
+
+</body>
+</html>
